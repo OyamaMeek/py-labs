@@ -11,3 +11,35 @@
 # Hello123!
 # 样例输出：
 # 6
+
+
+def strength(pwd):##pwd不是显示当前路径吗
+        lower = upper = digit = symbol = 0
+
+        for c in pwd:
+            if c.islower():
+                lower = 1
+            elif c.isupper():
+                upper = 1
+            elif c.isdigit():
+                digit = 1
+            elif c in '!@#$%^&*':
+                symbol = 1
+        score = lower + upper + digit + symbol
+        if len(pwd) >= 8:
+            score += 2
+        return score
+
+    # if len(pwd) >= 8:
+    #     score += 2
+    # if any(c.islower() for c in pwd):
+    #     score += 1
+    # if any(c.isupper() for c in pwd):
+    #     score += 1
+    # if any(c.isdigit() for c in pwd):
+    #     score += 1
+    # if any(c in '!@#$%^&*' for c in pwd):
+    #     score += 1
+#     return score
+pwd=input()
+print(strength(pwd))
