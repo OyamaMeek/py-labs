@@ -5,3 +5,11 @@
 # 输出格式：输出 n! 的整数值。
 # 样例输入：5
 # 样例输出：120
+def fact(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * fact(n - 1)
+
+n = int(input())
+print(fact(n))
