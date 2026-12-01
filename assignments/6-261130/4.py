@@ -11,3 +11,11 @@
 # carol 80
 # dave 60
 # 样例输出：bob alice carol dave
+num=int(input())
+students=[]
+for i in range(num):
+    name, score = input().split()
+    students.append((name, int(score)))
+students.sort(key=lambda x: (-x[1], x[0]))
+for student in students:
+    print(student[0], end=' ')
