@@ -22,3 +22,23 @@
 # 样例输出
 # ﻿3A -> C A -> B C -> B A -> C B -
 # > A B -> C A -> C total: 7
+#hanoi(数量, 起点, 辅助, 终点)
+def hanoi(n, a, b, c):
+    #只动1个
+    if n == 1:
+        print(f"{a} -> {c}")
+    else:
+        hanoi(n - 1, a, c, b)
+        #内层函数结束后，外层从调用位置的下一行继续执行。
+        #所以应该是执行完1之后会往下执行
+        print(f"{a} -> {c}")
+        #往c挪
+        hanoi(n - 1, b, a, c)
+
+
+n = int(input())
+if n == 0:
+    print("total: 0")
+else:
+    hanoi(n, "A", "B", "C")
+    print(f"total: {2**n - 1}")
